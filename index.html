@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cap Tempête</title>
+<meta name="claude:search" content="Cap Tempête est un jeu de bataille royale en 3D dans le navigateur. On saute d'un hydravion sur une île bretonne, on ramasse des armes, on bâtit murs, sols, rampes et toits, et on affronte des bots pendant qu'une tempête se resserre. Style coloré avec phare, landes et marins en ciré. Aussi : jeu de tir à la troisième personne, battle royale, construction.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <canvas id="compass" width="440" height="34"></canvas>
+  <div id="feed"></div>
+  <div id="radar">
+    <canvas id="mini" width="360" height="360"></canvas>
+    <p id="zone"><b id="zoneT">0:50</b> <span id="zoneL">avant la tempête</span></p>
+    <p id="count"><span><b id="alive">20</b> à flot</span><span><b id="kills">0</b> éliminés</span></p>
+  </div>
+  <div id="cross"><i></i><i></i><i></i><i></i><u></u></div>
+  <div id="scope"></div>
+  <div id="mark"></div>
+  <div id="nums"></div>
+  <div id="dirs"></div>
+  <div id="toast" role="status"></div>
+  <div id="struct"><em></em></div>
+  <div id="hint"></div>
+  <div id="cast"><span></span><em></em></div>
+  <div id="vitals">
+    <div class="bar sh"><em id="shB"></em><b id="shT">0</b></div>
+    <div class="bar hp"><em id="hpB"></em><b id="hpT">100</b></div>
+    <div id="heals"></div>
+  </div>
+  <div id="gear">
+    <div id="mats"></div>
+    <div id="slots"></div>
+    <div id="ammo"></div>
+  </div>
+  <div id="wet"></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-k="fire" class="big">Tir</button><button data-k="jump">Saut</button><button data-k="aim">Viser</button>
+  <button data-k="reload">Rech.</button><button data-k="use">Prendre</button><button data-k="build">Bâtir</button><button data-k="pause">Pause</button>
+</div>
+
+<div id="bigmap" hidden><canvas id="map" width="920" height="920"></canvas><p>Le cercle blanc est la prochaine zone sûre.</p></div>
+
+<main id="menu">
+  <div class="hull">
+    <h1>Cap Tempête</h1>
+    <p>Saute de l’hydravion, fouille les coffres, bâtis ton abri et reste le dernier marin à flot avant que la tempête ne referme l’île.</p>
+    <fieldset id="diff"><legend>Niveau des bots</legend></fieldset>
+    <fieldset id="nb"><legend>Adversaires</legend></fieldset>
+    <button id="play" disabled>Chargement de l’île…</button>
+  </div>
+  <section id="keys"><h2>Commandes</h2><dl></dl></section>
+</main>
+
+<div id="pause" class="sheet" hidden><div>
+  <h2>Pause</h2>
+  <label>Sensibilité <input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+  <label class="chk"><input id="snd" type="checkbox" checked> Son</label>
+  <button id="resume">Reprendre</button><button id="quit" class="alt">Retour au menu</button>
+</div></div>
+
+<div id="end" class="sheet" hidden><div>
+  <h2 id="endT"></h2><p id="endP"></p><dl id="endS"></dl>
+  <button id="again">Rejouer</button><button id="watch" class="alt">Regarder la fin</button><button id="home" class="alt">Retour au menu</button>
+</div></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/build.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/storm.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
