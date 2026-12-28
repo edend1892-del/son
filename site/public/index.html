@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RELL Seas est-il sorti ?</title>
+<meta name="description" content="Vérifie en un clic si RELL Seas est sorti sur Roblox.">
+<meta name="theme-color" content="#0d3f4d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3f4d'/%3E%3Cpath d='M15 5v15H6zM17 8v12h8z' fill='%23fff4e2'/%3E%3Cpath d='M4 22h24l-4 6H8z' fill='%23ff6f4e'/%3E%3C/svg%3E">
+<link rel="preload" href="/polices/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lilita;src:url(/polices/lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/polices/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--ciel1:#0a2f3b;--ciel2:#3f8f8d;--mer1:#17606a;--mer2:#0f4853;--mer3:#0a3440;--astre:#e9f3e6;--encre:#fff4e2;--bouton:#ff6f4e;--bouton-encre:#2b0c04}
+body[data-etat=sorti]{color-scheme:light;--ciel1:#25bcd0;--ciel2:#d6f6e6;--mer1:#12a0b0;--mer2:#087483;--mer3:#065a67;--astre:#ffe07a;--encre:#052f39}
+body[data-etat=incertain]{--ciel1:#3b2350;--ciel2:#c9788a;--mer1:#6a4274;--mer2:#4d2f60;--mer3:#36214a}
+body[data-etat=erreur]{--ciel1:#22292d;--ciel2:#6d7a7e;--mer1:#4a565a;--mer2:#384347;--mer3:#283134}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--mer3);color:var(--encre);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.scene{position:relative;min-height:max(100svh,620px);display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+stop,.v{transition:stop-color .8s,fill .8s}
+main{width:100%;max-width:760px;padding:clamp(28px,7vh,72px) 20px 0;text-align:center}
+h1{font-size:clamp(18px,4.4vw,24px);font-weight:650;margin:0}
+#mot{font:400 clamp(60px,16vw,132px)/.95 Lilita,"Arial Black",sans-serif;margin:14px 0 14px;text-wrap:balance}
+#detail{margin:0 auto;max-width:36ch;min-height:3em;font-size:18px;font-weight:550;text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+button,.lien{font:700 17px/1 Figtree,system-ui,sans-serif;min-height:52px;padding:0 26px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+button{border:0;background:var(--bouton);color:var(--bouton-encre);box-shadow:0 4px 0 #b93f22;min-width:178px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b93f22}
+button[aria-disabled=true]{opacity:.75;cursor:progress}
+.lien{border:2px solid currentColor;color:var(--encre)}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+footer{margin-top:auto;padding:16px 20px max(18px,env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:15px}
+footer p{margin:0}
+#chiffres{font-weight:700;font-size:17px;margin-bottom:4px;text-wrap:balance}
+@media(max-width:480px){button,.lien{padding:0 18px}button{min-width:156px}}
+footer .note{font-size:13px;opacity:.85;margin-top:4px}
+#bateau{transform:translate(800px,612px) scale(.34);transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}
+body[data-etat=sorti] #bateau{transform:translate(800px,712px) scale(.72)}
+.houle{animation:houle 5s ease-in-out infinite alternate}
+@keyframes houle{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-etat="attente">
+<div class="scene">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ciel" x2="0" y2="1"><stop stop-color="var(--ciel1)"/><stop offset="1" stop-color="var(--ciel2)"/></linearGradient>
+      <linearGradient id="voile" x2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e8cfae"/></linearGradient>
+      <linearGradient id="coque" x2="0" y2="1"><stop stop-color="#a8512f"/><stop offset="1" stop-color="#5c2417"/></linearGradient>
+    </defs>
+    <path d="M0 0H1600V640H0z" fill="url(#ciel)"/>
+    <circle class="v" cx="1010" cy="520" r="74" fill="var(--astre)" opacity=".9"/>
+    <g fill="#fff" opacity=".13"><path d="M120 470q40-52 104-30 34-58 104-30 64-22 88 34 56 0 60 40H84q0-14 36-14zM1180 430q34-44 88-26 40-50 104-20 60-10 74 36 48 2 50 34h-350q0-22 34-24z"/></g>
+    <path class="v" fill="var(--mer1)" opacity=".55" d="M150 604q60-84 130-60 50-74 118 6 60 10 84 54zM1230 604q30-46 86-40 46-88 112-14 70 4 92 54z"/>
+    <path class="v" fill="var(--mer1)" d="M0 600H1600V900H0z"/>
+    <path class="v" fill="var(--astre)" opacity=".28" d="M950 612h120v5H950zM926 628h170v5H926zM966 646h94v5h-94z"/>
+    <g id="bateau"><g class="houle">
+      <path d="M-8-330h12V0H-8zM118-262h10V0h-10zM-132-250h10V0h-10z" fill="#4a2015"/>
+      <path d="M-86-306Q0-286 82-306 100-236 76-172 0-150-80-172-62-240-86-306zM-92-160Q0-140 88-160 112-92 82-34 0-14-88-34-66-98-92-160z" fill="url(#voile)"/>
+      <path d="M92-238q36 12 70 0 16 88-4 176-34 12-66 0 16-88 0-176zM-168-228q34 12 72 0 14 82-4 166-36 12-66 0 16-84-2-166z" fill="url(#voile)"/>
+      <path d="M-26-262h52v70h-52z" fill="#ff6f4e"/><path d="M0-252l9 18 19 3-14 13 4 19-18-9-18 9 4-19-14-13 19-3z" fill="#fffaf0" transform="translate(0 -227) scale(.78) translate(0 230)"/>
+      <path d="M4-330q34-14 66 2-26 10-14 30-30-10-52 0z" fill="#ff6f4e"/>
+      <path d="M176-52l92-52 5 8-86 62z" fill="#4a2015"/>
+      <path d="M-220-60h52v26h352l34-22q-10 92-76 116h-300q-58-34-62-120z" fill="url(#coque)"/>
+      <path d="M-214-22q210 22 414 0l-6 16q-200 22-402 0z" fill="#ff6f4e"/>
+      <g fill="#2b0c04"><circle cx="-120" cy="22" r="11"/><circle cx="-60" cy="25" r="11"/><circle cx="0" cy="26" r="11"/><circle cx="60" cy="25" r="11"/><circle cx="120" cy="22" r="11"/></g>
+    </g></g>
+    <path class="v" fill="var(--mer2)" d="M0 726q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V900H0z"/>
+    <path class="v" fill="var(--mer3)" d="M0 806q80 26 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V900H0z"/>
+  </svg>
+  <main>
+    <h1>RELL Seas est-il sorti ?</h1>
+    <div role="status"><p id="mot">…</p><p id="detail">Je demande à Roblox.</p></div>
+    <div class="actions">
+      <button id="actualiser" type="button">Actualiser</button>
+      <a class="lien" href="https://www.roblox.com/games/7089993809" target="_blank" rel="noopener">Page du jeu</a>
+    </div>
+  </main>
+  <footer>
+    <p id="chiffres"></p>
+    <p id="heure"></p>
+    <p class="note">Site de fan, sans lien avec RELL Games ni Roblox.</p>
+  </footer>
+</div>
+<noscript>Active JavaScript pour vérifier la sortie du jeu.</noscript>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const MOTS = { sorti: "Oui !", "pas-sorti": "Pas encore", incertain: "À vérifier", erreur: "Erreur" };
+  const nombre = new Intl.NumberFormat("fr-FR");
+  let enCours = false;
+
+  const afficher = (r) => {
+    document.body.dataset.etat = r.etat;
+    $("mot").textContent = MOTS[r.etat];
+    $("detail").textContent = r.detail;
+    const c = [];
+    if (r.joueurs != null) c.push(nombre.format(r.joueurs) + " en jeu");
+    if (r.visites != null) c.push(nombre.format(r.visites) + " visites");
+    if (r.maj) c.push("mis à jour le " + new Date(r.maj).toLocaleDateString("fr-FR"));
+    $("chiffres").textContent = c.join(" · ");
+    $("heure").textContent = "Vérifié le " + new Date(r.verifieLe || Date.now()).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "medium" });
+  };
+
+  const actualiser = async () => {
+    if (enCours) return;
+    enCours = true;
+    $("actualiser").setAttribute("aria-disabled", "true");
+    $("actualiser").textContent = "Vérification…";
+    let r;
+    try {
+      r = await (await fetch("/api/statut", { cache: "no-store", signal: AbortSignal.timeout(15000) })).json();
+      if (!Object.hasOwn(MOTS, r.etat)) throw 0;
+    } catch {
+      r = { etat: "erreur", detail: "Impossible de vérifier. Regarde ta connexion, puis réessaie." };
+    }
+    afficher(r);
+    $("actualiser").removeAttribute("aria-disabled");
+    $("actualiser").textContent = "Actualiser";
+    enCours = false;
+  };
+
+  $("actualiser").addEventListener("click", actualiser);
+  actualiser();
+}
+</script>
+</body>
+</html>
